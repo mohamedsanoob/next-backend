@@ -1,6 +1,6 @@
 import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
-import { editUser } from "../actions";
+import { editUser } from "@/app/admin/users/action";
 
 interface PageProps {
     searchParams: Promise<{ id?: string }>;
@@ -21,10 +21,10 @@ export default async function EditUserPage({ searchParams }: PageProps) {
     }
 
     const supabase = createClient();
-    
+
     const { data: userData, error } = await supabase
         .from("users")
-        .select("id, name, email") 
+        .select("id, name, email")
         .eq("id", id)
         .single();
 
@@ -45,16 +45,16 @@ export default async function EditUserPage({ searchParams }: PageProps) {
     return (
         <div className="min-h-screen w-full flex items-center justify-center bg-zinc-950 px-4 py-12 antialiased selection:bg-indigo-500/30 text-zinc-200 relative">
             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
-            
+
             <div className="w-full max-w-xl relative space-y-6">
-                
+
                 {/* Upper Top Bar */}
                 <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/60 backdrop-blur-md">
-                    <Link 
-                        href="/users" 
+                    <Link
+                        href="/users"
                         className="group flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors duration-200"
                     >
-                        <span className="inline-block transition-transform duration-200 group-hover:-translate-x-0.5">←</span> 
+                        <span className="inline-block transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
                         Back to platform directory
                     </Link>
                     <div className="flex items-center gap-2">
@@ -65,7 +65,7 @@ export default async function EditUserPage({ searchParams }: PageProps) {
 
                 {/* Main Card */}
                 <div className="p-8 rounded-3xl bg-linear-to-b from-zinc-900/80 to-zinc-900/20 border border-zinc-800/80 backdrop-blur-xl shadow-2xl shadow-black/40">
-                    
+
                     <div className="mb-10 space-y-1">
                         <h1 className="text-3xl font-bold tracking-tight bg-linear-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
                             Modify Registry
@@ -77,7 +77,7 @@ export default async function EditUserPage({ searchParams }: PageProps) {
 
                     <form action={editUser.bind(null, userData.id)} className="space-y-8">
                         <div className="grid gap-6">
-                            
+
                             {/* Name Edit Input Block */}
                             <div className="relative group flex flex-col-reverse">
                                 <input
@@ -88,8 +88,8 @@ export default async function EditUserPage({ searchParams }: PageProps) {
                                     defaultValue={userData.name}
                                     className="peer w-full px-5 py-4 bg-zinc-950/50 border border-zinc-800 rounded-2xl text-zinc-100 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all duration-300"
                                 />
-                                <label 
-                                    htmlFor="name" 
+                                <label
+                                    htmlFor="name"
                                     className="absolute left-5 text-xs text-indigo-400 bg-zinc-900 px-2 rounded -top-2.5 transition-all duration-300 pointer-events-none
                                     peer-focus:text-indigo-400"
                                 >
@@ -107,8 +107,8 @@ export default async function EditUserPage({ searchParams }: PageProps) {
                                     defaultValue={userData.email || ""}
                                     className="peer w-full px-5 py-4 bg-zinc-950/50 border border-zinc-800 rounded-2xl text-zinc-100 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all duration-300"
                                 />
-                                <label 
-                                    htmlFor="email" 
+                                <label
+                                    htmlFor="email"
                                     className="absolute left-5 text-xs text-indigo-400 bg-zinc-900 px-2 rounded -top-2.5 transition-all duration-300 pointer-events-none
                                     peer-focus:text-indigo-400"
                                 >

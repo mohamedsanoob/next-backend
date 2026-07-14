@@ -1,13 +1,14 @@
 'use client'
 
 import { useTransition } from "react";
-import { createUser } from "../actions";
+import { createUser } from "@/app/admin/users/action";
 import Link from "next/link";
 
 export default function AddNewUser() {
     const [isPending, startTransition] = useTransition();
 
     const handleFormSubmit = async (formData: FormData) => {
+        console.log("Form submission initiated with data:", formData);
         startTransition(async () => {
             try {
                 const response = await createUser(formData);

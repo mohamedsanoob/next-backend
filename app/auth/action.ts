@@ -58,8 +58,27 @@ export async function loginAction(formData: FormData) {
   if (error) {
     return { success: false, error: error.message }
   }
+  const userId = data.user?.id
 
-  redirect('/users')
+  // 2. Fetch the user's role from your public "users" table
+  const { data: userRecord, error: profileError } = await supabase
+    .from("users")
+    .select("role")
+    .eq("id", userId)
+    .single()
+
+  if (profileError || !userRecord) {
+    console.error("Profile fetch failed:", profileError)
+    // Fallback safe redirect if profile isn't found
+    redirect('/dashboard')
+  }
+
+  // 3. Evaluate role context and route dynamically
+  if (userRecord.role === "admin") {
+    redirect('/admin/dashboard')
+  } else {
+    redirect('/dashboard')
+  }
 }
 
 // 3. LOGOUT USER
